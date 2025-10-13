@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <style>
+      :root {
+        --bg: #0f0f23;
+        --card: #1a1a2e;
+        --text: #e5e5e7;
+        --muted: #8b8b9e;
+        --border: #2a2a4e;
+        --link: #bb86fc;
+        --primary: #7c3aed;
+        --hover: #252547;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+          Arial, sans-serif;
+      }
+
+      /* Simple Header */
+      .main-header {
+        text-align: center;
+        max-width: 960px;
+        margin: 0 auto 32px;
+        padding: 0;
+      }
+
+      .site-title {
+        margin: 0;
+        font-size: 48px;
+        font-weight: 700;
+        font-family: "Courier New", "Monaco", "Menlo", "Ubuntu Mono", monospace;
+        color: var(--link);
+        text-shadow: 0 0 30px rgba(187, 134, 252, 0.4);
+        letter-spacing: 2px;
+        background: linear-gradient(135deg, var(--link), #6d28d9);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Directory Header */
+      header {
+        max-width: 960px;
+        margin: 0 auto 16px;
+      }
+
+      h2 {
+        margin: 0 0 6px;
+        font-size: 20px;
+        font-weight: 500;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      /* Search Container */
+      .search-container {
+        max-width: 960px;
+        margin: 0 auto 16px;
+      }
+
+      #searchInput {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+        background: var(--card);
+        color: var(--text);
+        outline: none;
+        transition: all 0.3s ease;
+      }
+
+      #searchInput:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+        background: var(--hover);
+      }
+
+      #searchInput::placeholder {
+        color: var(--muted);
+      }
+
+      /* Main Content */
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+
+      thead th {
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        padding: 10px;
+        color: var(--muted);
+      }
+
+      tbody td {
+        padding: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      tbody tr:hover {
+        background: var(--hover);
+      }
+
+      /* File and Directory Styling */
+      tbody tr.dir td:first-child a {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      tbody tr.dir td:first-child a:before {
+        content: "📁 ";
+        margin-right: 6px;
+      }
+
+      tbody tr.file td:first-child a {
+        color: var(--text);
+        font-weight: 400;
+      }
+
+      tbody tr.file td:first-child a:before {
+        content: "📄 ";
+        margin-right: 6px;
+      }
+
+      tbody tr.up td:first-child a {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      tbody tr.up td:first-child a:before {
+        content: "⬆️ ";
+        margin-right: 6px;
+      }
+
+      /* Hidden rows during search */
+      tbody tr[style*="display: none"] {
+        display: none !important;
+      }
+
+      a {
+        color: var(--link);
+        text-decoration: none;
+      }
+
+      a:hover {
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      /* Responsive design */
+      @media (max-width: 768px) {
+        body {
+          padding: 12px;
+        }
+
+        .main-header {
+          margin-bottom: 24px;
+        }
+
+        .site-title {
+          font-size: 36px;
+          letter-spacing: 1px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-header">
+      <h1 class="site-title">Network Programming - Lab 1</h1>
+    </div>
+
+    <header>
+      <h2>{{title}}</h2>
+      <p class="muted">Generated at <time id="now"></time></p>
+    </header>
+
+    <div class="search-container">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search files and folders..."
+      />
+    </div>
+
+    <main>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Size</th>
+            <th>Last modified</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{rows}}
+        </tbody>
+      </table>
+    </main>
+    <script>
+      document.getElementById("now").textContent = new Date().toISOString();
+
+      // Search functionality
+      const searchInput = document.getElementById("searchInput");
+      const tableRows = document.querySelectorAll("tbody tr");
+
+      searchInput.addEventListener("input", function () {
+        const searchTerm = this.value.toLowerCase();
+
+        tableRows.forEach((row) => {
+          const fileName = row
+            .querySelector("td:first-child a")
+            .textContent.toLowerCase();
+          if (fileName.includes(searchTerm)) {
+            row.style.display = "";
+          } else {
+            row.style.display = "none";
+          }
+        });
+      });
+
+      // Focus search bar on Ctrl+F or Cmd+F
+      document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === "f") {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

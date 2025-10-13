@@ -1,0 +1,32 @@
+services:
+  server:
+    build: .
+    container_name: http-web-server
+    environment:
+      PORT: 8080
+      HOST: 0.0.0.0
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./content:/app/content:ro
+      - ./templates:/app/templates:ro
+      - ./logs:/app/logs
+    command: ["python", "server.py", "/app/content"]
+    networks:
+      - server-network
+    # Example usage: docker-compose up server -d
+
+  client:
+    build: .
+    entrypoint: ["python", "client.py"]
+    volumes:
+      - ./client_saves:/app/client_saves
+    depends_on:
+      - server
+    networks:
+      - server-network
+    # Example usage: docker-compose run client server 8080 /index.html /app/client_saves
+
+networks:
+  server-network:
+    driver: bridge
