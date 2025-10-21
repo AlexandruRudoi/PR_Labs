@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 Not Found</title>
+    <style>
+      :root {
+        --bg: #0f0f23;
+        --card: #1a1a2e;
+        --text: #e5e5e7;
+        --muted: #8b8b9e;
+        --border: #2a2a4e;
+        --link: #bb86fc;
+        --primary: #7c3aed;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+          Arial, sans-serif;
+        min-height: 100vh;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      a {
+        color: var(--link);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      a:hover {
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      code {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 4px 8px;
+        font-family: "Courier New", monospace;
+        color: var(--link);
+      }
+
+      .center {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 70vh;
+        text-align: center;
+      }
+
+      .error-container {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 32px;
+        backdrop-filter: blur(10px);
+      }
+
+      h1 {
+        font-size: 64px;
+        font-family: "Courier New", "Monaco", "Menlo", "Ubuntu Mono", monospace;
+        margin: 0 0 16px;
+        color: var(--link);
+        text-shadow: 0 0 20px rgba(187, 134, 252, 0.3);
+        background: linear-gradient(135deg, var(--link), #6d28d9);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      p {
+        margin: 12px 0;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="center">
+      <div class="error-container">
+        <h1>404</h1>
+        <p class="muted">The resource <code>{{path}}</code> was not found.</p>
+        <p><a href="/">← Back to home</a></p>
+      </div>
+    </div>
+  </body>
+</html>

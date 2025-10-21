@@ -1,0 +1,21 @@
+services:
+  server:
+    build: .
+    container_name: http-web-server_mt
+    environment:
+      PORT: 8080
+      HOST: 0.0.0.0
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./content:/app/content:ro
+      - ./templates:/app/templates:ro
+      - ./logs:/app/logs
+    # command: ["python", "server.py", "/app/content"]
+    networks:
+      - server-network
+    # Example usage: docker-compose up server -d
+
+networks:
+  server-network:
+    driver: bridge
