@@ -1,4 +1,4 @@
-# Concurrent HTTP File Server with Thread Safety
+# Concurrent HTTP Server
 
 ### Course: Computer Networks
 
