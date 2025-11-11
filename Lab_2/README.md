@@ -1,6 +1,6 @@
 # Concurrent HTTP Server
 
-### Course: Computer Networks
+### Course: Network Programming
 
 ### Group: FAF-231
 

@@ -1,6 +1,6 @@
 # HTTP File Server with TCP Sockets
 
-### Course: Computer Networks
+### Course: Network Programming
 
 ### Group: FAF-231
 
